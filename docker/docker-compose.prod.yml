@@ -58,6 +58,10 @@ services:
       # Bare keys, like the ones above: left out of the container when unset.
       PAPERCLIP_WORKTREE_CLEANUP_LIVE:
       PAPERCLIP_WORKTREE_CLEANUP_DRY_RUN:
+      # DUR-5275: how often the server dumps the database (minutes; default 60).
+      # Prod sets 360 in the env file: hourly dumps kept for 48 h filled ~32 GB of
+      # the data volume. Bare key, like the ones above: left out when unset.
+      PAPERCLIP_DB_BACKUP_INTERVAL_MINUTES:
       PAPERCLIP_WORKTREE_CLEANUP_ENABLED:
       PAPERCLIP_WORKTREE_CLEANUP_MAX_REMOVALS:
       PAPERCLIP_WORKTREE_CLEANUP_MAX_PER_DAY:
